@@ -1,0 +1,12 @@
+# Windows x64, Python 3.10.20. Existing adapter environment versions
+numpy==1.26.4
+pyproj==3.7.1
+Fiona==1.10.1
+rasterio==1.4.4
+laspy==2.7.0
+lazrs==0.8.1
+trimesh==4.12.2
+pillow==12.2.0
+openpyxl==3.1.5
+# Independent TIFF verification in tests/real.py
+tifffile==2025.5.10

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "minevision.demo",
+  "name": "算法接口测试",
+  "version": "0.1.0",
+  "runtime": "python",
+  "entry": "main.py",
+  "inputs": [
+    {
+      "name": "input",
+      "type": "file",
+      "required": false
+    }
+  ],
+  "parameters": [
+    {
+      "name": "sample_size",
+      "type": "integer",
+      "min": 1,
+      "max": 100000,
+      "default": 1000
+    }
+  ],
+  "outputs": [
+    {
+      "name": "report",
+      "type": "json"
+    }
+  ]
+}

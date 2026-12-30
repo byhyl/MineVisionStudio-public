@@ -1,0 +1,108 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MineVision Studio (Debug)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/win/Debug/MineVisionStudio.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\bin;${env:PATH}"
+        },
+        {
+          "name": "QT_PLUGIN_PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\lib\\qt6\\plugins"
+        },
+        {
+          "name": "QT_QPA_PLATFORM_PLUGIN_PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\lib\\qt6\\plugins\\platforms"
+        }
+      ],
+      "console": "internalConsole",
+      "preLaunchTask": "MVS: Build Debug",
+      "stopAtEntry": false
+    },
+    {
+      "name": "MineVision Studio (GUI 自动测试)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/win/Debug/MineVisionStudio.exe",
+      "args": [
+        "--verify",
+        "${workspaceFolder}/build/vscode-gui"
+      ],
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\bin;${env:PATH}"
+        },
+        {
+          "name": "QT_PLUGIN_PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\lib\\qt6\\plugins"
+        },
+        {
+          "name": "QT_QPA_PLATFORM_PLUGIN_PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\lib\\qt6\\plugins\\platforms"
+        }
+      ],
+      "console": "internalConsole",
+      "preLaunchTask": "MVS: Test Debug",
+      "stopAtEntry": false
+    },
+    {
+      "name": "模型测试 (checks)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/win/Debug/checks.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\bin;${env:PATH}"
+        },
+        {
+          "name": "QT_PLUGIN_PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\lib\\qt6\\plugins"
+        },
+        {
+          "name": "QT_QPA_PLATFORM_PLUGIN_PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\lib\\qt6\\plugins\\platforms"
+        }
+      ],
+      "console": "internalConsole",
+      "preLaunchTask": "MVS: Build Debug",
+      "stopAtEntry": false
+    },
+    {
+      "name": "MineVision Studio (RelWithDebInfo)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/win/RelWithDebInfo/MineVisionStudio.exe",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        {
+          "name": "PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\bin;${env:PATH}"
+        },
+        {
+          "name": "QT_PLUGIN_PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\lib\\qt6\\plugins"
+        },
+        {
+          "name": "QT_QPA_PLATFORM_PLUGIN_PATH",
+          "value": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\lib\\qt6\\plugins\\platforms"
+        }
+      ],
+      "console": "internalConsole",
+      "preLaunchTask": "MVS: Build RelWithDebInfo",
+      "stopAtEntry": false
+    }
+  ]
+}

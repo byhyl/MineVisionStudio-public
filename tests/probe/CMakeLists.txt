@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.24)
+project(probe LANGUAGES CXX)
+include(../../cmake/sdk.cmake)
+add_executable(probe main.cpp)
+target_link_libraries(probe PRIVATE sdk)

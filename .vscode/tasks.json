@@ -1,0 +1,157 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MVS: Configure",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--preset",
+        "win"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$msCompile"
+      ]
+    },
+    {
+      "label": "MVS: Build Debug",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "Debug"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "dependsOn": "MVS: Configure",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "MVS: Test Debug",
+      "type": "process",
+      "command": "ctest",
+      "args": [
+        "--test-dir",
+        "build/win",
+        "-C",
+        "Debug",
+        "--output-on-failure",
+        "--no-tests=error"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "dependsOn": "MVS: Build Debug",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "MVS: Build Release",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "Release"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "dependsOn": "MVS: Configure",
+      "group": "build"
+    },
+    {
+      "label": "MVS: Test Release",
+      "type": "process",
+      "command": "ctest",
+      "args": [
+        "--test-dir",
+        "build/win",
+        "-C",
+        "Release",
+        "--output-on-failure",
+        "--no-tests=error"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "dependsOn": "MVS: Build Release",
+      "group": "test"
+    },
+    {
+      "label": "MVS: Build RelWithDebInfo",
+      "type": "process",
+      "command": "cmake",
+      "args": [
+        "--build",
+        "--preset",
+        "RelWithDebInfo"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [
+        "$msCompile"
+      ],
+      "dependsOn": "MVS: Configure",
+      "group": "build"
+    },
+    {
+      "label": "MVS: Test RelWithDebInfo",
+      "type": "process",
+      "command": "ctest",
+      "args": [
+        "--test-dir",
+        "build/win",
+        "-C",
+        "RelWithDebInfo",
+        "--output-on-failure",
+        "--no-tests=error"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "dependsOn": "MVS: Build RelWithDebInfo",
+      "group": "test"
+    },
+    {
+      "label": "MVS: GUI Test Debug",
+      "type": "process",
+      "command": "${workspaceFolder}/build/win/Debug/MineVisionStudio.exe",
+      "args": [
+        "--verify",
+        "${workspaceFolder}/build/vscode-gui"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\bin;${env:PATH}",
+          "QT_PLUGIN_PATH": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\lib\\qt6\\plugins",
+          "QT_QPA_PLATFORM_PLUGIN_PATH": "${env:USERPROFILE}\\anaconda3\\envs\\mvs-sdk\\Library\\lib\\qt6\\plugins\\platforms"
+        }
+      },
+      "problemMatcher": [],
+      "dependsOn": "MVS: Test Debug",
+      "group": "test"
+    }
+  ]
+}
